@@ -271,7 +271,7 @@ class MinimalDishwasherCard extends LitElement {
       return { key: "dry", label: "Asciugatura", powerText: "620 W", led: "amber", isLeak: false };
     }
     if (tm === "start") {
-      return { key: "start", label: "Avvio", powerText: "110 W", led: "cyan", isLeak: false };
+      return { key: "start", label: "Avvio", powerText: "110 W", led: "violet", isLeak: false };
     }
     if (tm === "off") {
       return { key: "off", label: "Spenta", powerText: "0 W", led: "green", isLeak: false };
@@ -300,7 +300,7 @@ class MinimalDishwasherCard extends LitElement {
       return { key: "wash", label: rawState, powerText, led: "blue", isLeak: false };
     }
     if (s.includes("avvio") || s.includes("start") || s.includes("caric") || s.includes("fill")) {
-      return { key: "start", label: rawState, powerText, led: "cyan", isLeak: false };
+      return { key: "start", label: rawState, powerText, led: "violet", isLeak: false };
     }
     return {
       key: "off",
@@ -333,14 +333,26 @@ class MinimalDishwasherCard extends LitElement {
 
         ${modeKey === "leak"
           ? svg`
-              <path
-                class="leak-drop"
-                d="M60 22 C44 46, 36 58, 36 70 C36 83.25 46.75 94 60 94 C73.25 94 84 83.25 84 70 C84 58, 76 46, 60 22 Z"
-              />
-              <line x1="60" y1="52" x2="60" y2="71" class="leak-mark" />
-              <circle cx="60" cy="80" r="2.8" class="leak-dot" />
+              <g class="leak-group">
+                <path
+                  class="leak-drop"
+                  d="M60 22 C44 46, 36 58, 36 70 C36 83.25 46.75 94 60 94 C73.25 94 84 83.25 84 70 C84 58, 76 46, 60 22 Z"
+                />
+                <line x1="60" y1="52" x2="60" y2="71" class="leak-mark" />
+                <circle cx="60" cy="80" r="2.8" class="leak-dot" />
+              </g>
             `
           : svg`
+              <!-- Start radar pulse (only in Avvio) -->
+              ${modeKey === "start"
+                ? svg`
+                    <g class="start-pulse-group">
+                      <rect x="20" y="20" width="80" height="80" rx="14" class="start-ring sr1" />
+                      <rect x="20" y="20" width="80" height="80" rx="14" class="start-ring sr2" />
+                    </g>
+                  `
+                : svg``}
+
               <!-- Plate -->
               <circle cx="50" cy="63" r="23" class="dish-outline dish-plate" />
               <circle cx="50" cy="63" r="14" class="dish-inner" />
@@ -352,8 +364,8 @@ class MinimalDishwasherCard extends LitElement {
               />
               <line x1="87" y1="78" x2="87" y2="87" class="dish-outline" />
 
-              <!-- Spray / start / wash droplets -->
-              ${modeKey === "wash" || modeKey === "start"
+              <!-- Wash spray droplets (ONLY in In lavaggio) -->
+              ${modeKey === "wash"
                 ? svg`
                     <g class="spray-group">
                       <line x1="34" y1="100" x2="26" y2="80" class="spray-ray ray-1" />
@@ -443,7 +455,7 @@ class MinimalDishwasherCard extends LitElement {
         <div class="stage-area">
           <div class="stage-frame mode-${mode.key}">
             <div class="stage-glow"></div>
-            ${mode.key === "wash" || mode.key === "start"
+            ${mode.key === "wash"
               ? html`
                   <div class="water-layer">
                     <div class="water-wave wave-back"></div>
@@ -493,8 +505,7 @@ class MinimalDishwasherCard extends LitElement {
 
     .dishwasher-card.mode-leak {
       border-color: rgba(255, 77, 79, 0.7);
-      box-shadow: 0 0 18px rgba(255, 77, 79, 0.25);
-      animation: leakPulseBorder 1.8s infinite ease-in-out;
+      box-shadow: var(--mdc-card-shadow);
     }
 
     .theme-dark {
@@ -618,6 +629,12 @@ class MinimalDishwasherCard extends LitElement {
       box-shadow: 0 0 6px rgba(0, 230, 118, 0.8);
     }
 
+    .led-violet {
+      background: #a78bfa;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.9);
+      animation: ledPulse 1.8s infinite ease-in-out;
+    }
+
     .led-cyan {
       background: #22d3ee;
       box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
@@ -675,21 +692,22 @@ class MinimalDishwasherCard extends LitElement {
 
     .stage-frame.mode-wash {
       border-color: rgba(0, 176, 255, 0.45);
-      box-shadow: 0 6px 20px rgba(0, 176, 255, 0.16), inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .stage-frame.mode-start {
-      border-color: rgba(34, 211, 238, 0.4);
+      border-color: rgba(167, 139, 250, 0.5);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .stage-frame.mode-dry {
       border-color: rgba(255, 152, 0, 0.45);
-      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.16), inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .stage-frame.mode-leak {
       border-color: rgba(255, 77, 79, 0.75);
-      box-shadow: 0 6px 22px rgba(255, 77, 79, 0.25), inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .stage-glow {
@@ -703,8 +721,8 @@ class MinimalDishwasherCard extends LitElement {
 
     .mode-start .stage-glow {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.03) 0%, rgba(34, 211, 238, 0.14) 100%);
-      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.22);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.05) 0%, rgba(167, 139, 250, 0.18) 100%);
+      box-shadow: inset 0 0 28px rgba(167, 139, 250, 0.24);
     }
 
     .mode-wash .stage-glow {
@@ -796,6 +814,22 @@ class MinimalDishwasherCard extends LitElement {
       opacity: 0.42;
     }
 
+    .mode-start .dish-outline {
+      stroke: #ede9fe;
+    }
+
+    .start-ring {
+      fill: none;
+      stroke: #a78bfa;
+      stroke-width: 1.8;
+      transform-origin: 60px 60px;
+      animation: startPulse 2.4s ease-out infinite;
+    }
+
+    .sr2 {
+      animation-delay: 1.2s;
+    }
+
     .mode-wash .dish-outline {
       stroke: #e0f2fe;
     }
@@ -838,14 +872,16 @@ class MinimalDishwasherCard extends LitElement {
     .s2 { animation-delay: 0.55s; }
     .s3 { animation-delay: 1.1s; }
 
+    .leak-group {
+      transform-origin: 60px 64px;
+      animation: leakDropPulse 1.4s ease-in-out infinite;
+    }
+
     .leak-drop {
       fill: rgba(255, 77, 79, 0.18);
       stroke: #ff4d4f;
       stroke-width: 3;
       stroke-linejoin: round;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: leakDropPulse 1.3s ease-in-out infinite;
     }
 
     .leak-mark {
@@ -932,6 +968,11 @@ class MinimalDishwasherCard extends LitElement {
     @keyframes leakDropPulse {
       0%, 100% { transform: scale(0.97); }
       50% { transform: scale(1.03); }
+    }
+
+    @keyframes startPulse {
+      0% { transform: scale(0.68); opacity: 0.85; }
+      100% { transform: scale(1.22); opacity: 0; }
     }
   `;
 }
