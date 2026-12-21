@@ -454,19 +454,6 @@ class MinimalDishwasherCard extends LitElement {
             ${this._renderStageSvg(mode.key)}
           </div>
         </div>
-
-        ${hasFooter
-          ? html`
-              <div class="footer-row">
-                ${energyBadgeValue !== null
-                  ? html`<div class="meta-chip"><span class="chip-lbl">Oggi</span><span class="chip-val">${energyBadgeValue}</span></div>`
-                  : html``}
-                ${cycleBadgeValue !== null
-                  ? html`<div class="meta-chip"><span class="chip-lbl">${cycleBadgeLabel}</span><span class="chip-val">${cycleBadgeValue} lav.</span></div>`
-                  : html``}
-              </div>
-            `
-          : html``}
       </ha-card>
     `;
   }
