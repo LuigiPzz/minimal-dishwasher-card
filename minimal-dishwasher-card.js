@@ -437,11 +437,6 @@ class MinimalDishwasherCard extends LitElement {
             <div class="status-led-wrap" title=${mode.label}>
               <div class="status-led led-${mode.led}"></div>
             </div>
-
-            <div class="display-col right">
-              <div class="display-label">POTENZA</div>
-              <div class="display-value power-value">${mode.powerText}</div>
-            </div>
           </div>
         </div>
 
@@ -666,17 +661,19 @@ class MinimalDishwasherCard extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: clamp(2px, 1cqi, 4px) 0;
+      box-sizing: border-box;
       container-type: size;
     }
 
     .stage-frame {
       position: relative;
-      width: min(86cqw, 92cqh);
-      height: min(86cqw, 92cqh);
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(10px, 5cqi, 16px);
       background: var(--mdc-stage-bg);
-      border: clamp(3px, 2cqi, 6px) solid var(--mdc-stage-border);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--mdc-stage-border);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -707,7 +704,7 @@ class MinimalDishwasherCard extends LitElement {
     .stage-glow {
       position: absolute;
       inset: 0;
-      border-radius: 50%;
+      border-radius: inherit;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.4s ease;
@@ -771,8 +768,8 @@ class MinimalDishwasherCard extends LitElement {
     .dish-svg {
       position: relative;
       z-index: 2;
-      width: 70%;
-      height: 70%;
+      width: 78%;
+      height: 78%;
       overflow: visible;
     }
 
