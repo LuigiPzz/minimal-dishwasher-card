@@ -1,6 +1,7 @@
 import {
   LitElement,
   html,
+  svg,
   css
 } from "https://unpkg.com/lit-element@3.3.3/lit-element.js?module";
 
@@ -331,7 +332,7 @@ class MinimalDishwasherCard extends LitElement {
         <line x1="92" y1="88" x2="92" y2="82" class="rack-line" />
 
         ${modeKey === "leak"
-          ? html`
+          ? svg`
               <path
                 class="leak-drop"
                 d="M60 22 C44 46, 36 58, 36 70 C36 83.25 46.75 94 60 94 C73.25 94 84 83.25 84 70 C84 58, 76 46, 60 22 Z"
@@ -339,7 +340,7 @@ class MinimalDishwasherCard extends LitElement {
               <line x1="60" y1="52" x2="60" y2="71" class="leak-mark" />
               <circle cx="60" cy="80" r="2.8" class="leak-dot" />
             `
-          : html`
+          : svg`
               <!-- Plate -->
               <circle cx="50" cy="63" r="23" class="dish-outline dish-plate" />
               <circle cx="50" cy="63" r="14" class="dish-inner" />
@@ -353,7 +354,7 @@ class MinimalDishwasherCard extends LitElement {
 
               <!-- Spray / start / wash droplets -->
               ${modeKey === "wash" || modeKey === "start"
-                ? html`
+                ? svg`
                     <g class="spray-group">
                       <line x1="34" y1="100" x2="26" y2="80" class="spray-ray ray-1" />
                       <line x1="60" y1="101" x2="60" y2="76" class="spray-ray ray-2" />
@@ -366,18 +367,18 @@ class MinimalDishwasherCard extends LitElement {
                       <circle cx="52" cy="24" r="1.8" class="bubble b4" />
                     </g>
                   `
-                : html``}
+                : svg``}
 
               <!-- Dry steam waves -->
               ${modeKey === "dry"
-                ? html`
+                ? svg`
                     <g class="steam-group">
                       <path d="M40 36 C36 30, 44 24, 40 18" class="steam-line s1" />
                       <path d="M60 33 C56 27, 64 21, 60 15" class="steam-line s2" />
                       <path d="M82 36 C78 30, 86 24, 82 18" class="steam-line s3" />
                     </g>
                   `
-                : html``}
+                : svg``}
             `}
       </svg>
     `;
