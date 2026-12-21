@@ -499,17 +499,17 @@ class MinimalDishwasherCard extends LitElement {
 
     .theme-dark {
       --mdc-card-bg: var(--ha-card-background, var(--card-background-color, #181818));
-      --mdc-card-border: var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.08)));
+      --mdc-card-border: var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.07)));
       --mdc-card-shadow: var(--ha-card-box-shadow, none);
-      --mdc-display-bg: rgba(255, 255, 255, 0.035);
-      --mdc-display-border: rgba(255, 255, 255, 0.06);
-      --mdc-label-color: #7d8797;
-      --mdc-value-color: #f0f4f8;
-      --mdc-stage-bg: #111419;
-      --mdc-stage-border: #1e242e;
-      --mdc-icon-color: rgba(235, 240, 248, 0.78);
-      --mdc-chip-bg: rgba(255, 255, 255, 0.04);
-      --mdc-chip-border: rgba(255, 255, 255, 0.06);
+      --mdc-display-bg: #222222;
+      --mdc-display-border: rgba(255, 255, 255, 0.07);
+      --mdc-label-color: #888888;
+      --mdc-value-color: #f5f5f5;
+      --mdc-stage-bg: radial-gradient(circle at 50% 50%, #242424 0%, #0c0c0c 100%);
+      --mdc-stage-border: #202020;
+      --mdc-icon-color: rgba(235, 235, 235, 0.72);
+      --mdc-chip-bg: #222222;
+      --mdc-chip-border: rgba(255, 255, 255, 0.07);
     }
 
     .theme-light {
@@ -659,8 +659,8 @@ class MinimalDishwasherCard extends LitElement {
       height: 100%;
       border-radius: clamp(10px, 5cqi, 16px);
       background: var(--mdc-stage-bg);
-      border: 1px solid var(--mdc-stage-border);
-      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+      border: clamp(4px, 2.2cqi, 6px) solid var(--mdc-stage-border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 2px 8px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
