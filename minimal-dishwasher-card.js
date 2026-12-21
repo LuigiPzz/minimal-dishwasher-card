@@ -470,7 +470,7 @@ class MinimalDishwasherCard extends LitElement {
     .dishwasher-card {
       container-type: inline-size;
       border-radius: var(--ha-card-border-radius, 12px);
-      padding: clamp(4px, 2.4cqi, 10px) clamp(6px, 3.2cqi, 12px) clamp(6px, 2.8cqi, 12px);
+      padding: clamp(4px, 2.4cqi, 10px) clamp(6px, 3.2cqi, 12px) clamp(4px, 2.4cqi, 10px);
       display: flex;
       flex-direction: column;
       gap: clamp(4px, 2cqi, 8px);
@@ -539,11 +539,12 @@ class MinimalDishwasherCard extends LitElement {
       background: var(--mdc-display-bg);
       border: 1px solid var(--mdc-display-border);
       border-radius: clamp(7px, 3.8cqi, 14px);
-      padding: clamp(5px, 2.2cqi, 9px) clamp(7px, 3cqi, 12px);
+      padding: clamp(3px, 1.8cqi, 8px) clamp(5px, 2.8cqi, 12px);
+      min-height: calc(clamp(36px, 19.1cqi, 64px) + 2 * clamp(3px, 1.8cqi, 8px) + 2px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(4px, 2cqi, 8px);
+      gap: clamp(4px, 2.5cqi, 10px);
       width: 100%;
       box-sizing: border-box;
     }
@@ -565,18 +566,19 @@ class MinimalDishwasherCard extends LitElement {
     }
 
     .display-label {
-      font-size: clamp(7.5px, 3.5cqi, 11.5px);
+      font-size: clamp(7.5px, 3.8cqi, 12px);
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--mdc-label-color);
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.2;
     }
 
     .display-value {
-      font-size: clamp(10px, 5cqi, 16px);
+      font-size: clamp(10.5px, 5.5cqi, 17px);
       font-weight: 700;
       color: var(--mdc-value-color);
+      letter-spacing: 0.3px;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -648,7 +650,7 @@ class MinimalDishwasherCard extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(2px, 1cqi, 4px) 0;
+      padding: 0;
       box-sizing: border-box;
       container-type: size;
     }
@@ -699,23 +701,27 @@ class MinimalDishwasherCard extends LitElement {
 
     .mode-start .stage-glow {
       opacity: 1;
-      background: radial-gradient(circle at 50% 60%, rgba(34, 211, 238, 0.18) 0%, transparent 70%);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.03) 0%, rgba(34, 211, 238, 0.14) 100%);
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.22);
     }
 
     .mode-wash .stage-glow {
       opacity: 1;
-      background: radial-gradient(circle at 50% 65%, rgba(0, 176, 255, 0.24) 0%, transparent 72%);
+      background: linear-gradient(180deg, rgba(0, 176, 255, 0.04) 0%, rgba(0, 176, 255, 0.18) 100%);
+      box-shadow: inset 0 0 32px rgba(0, 176, 255, 0.28);
     }
 
     .mode-dry .stage-glow {
       opacity: 1;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 152, 0, 0.24) 0%, transparent 72%);
+      background: linear-gradient(180deg, rgba(255, 152, 0, 0.05) 0%, rgba(255, 152, 0, 0.18) 100%);
+      box-shadow: inset 0 0 32px rgba(255, 152, 0, 0.26);
       animation: dryGlow 2.8s infinite ease-in-out;
     }
 
     .mode-leak .stage-glow {
       opacity: 1;
-      background: radial-gradient(circle at 50% 55%, rgba(255, 77, 79, 0.28) 0%, transparent 70%);
+      background: linear-gradient(180deg, rgba(255, 77, 79, 0.06) 0%, rgba(255, 77, 79, 0.2) 100%);
+      box-shadow: inset 0 0 32px rgba(255, 77, 79, 0.34);
     }
 
     .water-layer {
@@ -809,6 +815,8 @@ class MinimalDishwasherCard extends LitElement {
 
     .bubble {
       fill: rgba(56, 189, 248, 0.78);
+      transform-box: fill-box;
+      transform-origin: center;
       animation: bubbleFloat 2.4s ease-in-out infinite;
     }
 
@@ -832,6 +840,9 @@ class MinimalDishwasherCard extends LitElement {
       fill: rgba(255, 77, 79, 0.18);
       stroke: #ff4d4f;
       stroke-width: 3;
+      stroke-linejoin: round;
+      transform-box: fill-box;
+      transform-origin: center;
       animation: leakDropPulse 1.3s ease-in-out infinite;
     }
 
