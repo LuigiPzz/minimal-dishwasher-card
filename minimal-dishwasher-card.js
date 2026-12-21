@@ -650,7 +650,7 @@ class MinimalDishwasherCard extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      padding: 0 clamp(8px, 3.6cqi, 12px);
       box-sizing: border-box;
       container-type: size;
     }
@@ -658,7 +658,9 @@ class MinimalDishwasherCard extends LitElement {
     .stage-frame {
       position: relative;
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: clamp(10px, 5cqi, 16px);
       background: var(--mdc-stage-bg);
       border: clamp(4px, 2.2cqi, 6px) solid var(--mdc-stage-border);
