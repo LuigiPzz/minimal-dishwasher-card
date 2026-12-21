@@ -343,16 +343,6 @@ class MinimalDishwasherCard extends LitElement {
               </g>
             `
           : svg`
-              <!-- Start radar pulse (only in Avvio) -->
-              ${modeKey === "start"
-                ? svg`
-                    <g class="start-pulse-group">
-                      <rect x="20" y="20" width="80" height="80" rx="14" class="start-ring sr1" />
-                      <rect x="20" y="20" width="80" height="80" rx="14" class="start-ring sr2" />
-                    </g>
-                  `
-                : svg``}
-
               <!-- Plate -->
               <circle cx="50" cy="63" r="23" class="dish-outline dish-plate" />
               <circle cx="50" cy="63" r="14" class="dish-inner" />
@@ -458,8 +448,12 @@ class MinimalDishwasherCard extends LitElement {
             ${mode.key === "wash"
               ? html`
                   <div class="water-layer">
-                    <div class="water-wave wave-back"></div>
-                    <div class="water-wave wave-front"></div>
+                    <svg class="wave-svg wave-back" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 24 Q 30 12 60 24 T 120 24 T 180 24 T 240 24 V 60 H 0 Z" />
+                    </svg>
+                    <svg class="wave-svg wave-front" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 30 Q 30 42 60 30 T 120 30 T 180 30 T 240 30 V 60 H 0 Z" />
+                    </svg>
                   </div>
                 `
               : html``}
@@ -721,61 +715,55 @@ class MinimalDishwasherCard extends LitElement {
 
     .mode-start .stage-glow {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(167, 139, 250, 0.05) 0%, rgba(167, 139, 250, 0.18) 100%);
-      box-shadow: inset 0 0 28px rgba(167, 139, 250, 0.24);
+      background: rgba(167, 139, 250, 0.06);
+      box-shadow: none;
     }
 
     .mode-wash .stage-glow {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(0, 176, 255, 0.04) 0%, rgba(0, 176, 255, 0.18) 100%);
-      box-shadow: inset 0 0 32px rgba(0, 176, 255, 0.28);
+      background: rgba(0, 176, 255, 0.06);
+      box-shadow: none;
     }
 
     .mode-dry .stage-glow {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(255, 152, 0, 0.05) 0%, rgba(255, 152, 0, 0.18) 100%);
-      box-shadow: inset 0 0 32px rgba(255, 152, 0, 0.26);
+      background: rgba(255, 152, 0, 0.06);
+      box-shadow: none;
       animation: dryGlow 2.8s infinite ease-in-out;
     }
 
     .mode-leak .stage-glow {
       opacity: 1;
-      background: linear-gradient(180deg, rgba(255, 77, 79, 0.06) 0%, rgba(255, 77, 79, 0.2) 100%);
-      box-shadow: inset 0 0 32px rgba(255, 77, 79, 0.34);
+      background: rgba(255, 77, 79, 0.07);
+      box-shadow: none;
     }
 
     .water-layer {
       position: absolute;
-      left: -25%;
-      right: -25%;
-      bottom: -8%;
+      left: 0;
+      right: 0;
+      bottom: 0;
       height: 36%;
       pointer-events: none;
       overflow: hidden;
     }
 
-    .mode-start .water-layer {
-      height: 22%;
-    }
-
-    .water-wave {
+    .wave-svg {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 200%;
       height: 100%;
-      border-radius: 42% 48% 0 0;
     }
 
     .wave-back {
-      background: rgba(0, 176, 255, 0.22);
-      animation: waveShift 6s linear infinite;
+      fill: rgba(0, 176, 255, 0.2);
+      animation: waveShift 7s linear infinite;
     }
 
     .wave-front {
-      background: rgba(0, 176, 255, 0.34);
-      height: 82%;
-      animation: waveShift 4.2s linear infinite reverse;
+      fill: rgba(0, 176, 255, 0.3);
+      animation: waveShift 5s linear infinite reverse;
     }
 
     .dish-svg {
